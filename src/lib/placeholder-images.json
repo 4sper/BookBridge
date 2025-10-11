@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image-1",
+      "description": "A beautiful library with shelves full of books",
+      "imageUrl": "https://picsum.photos/seed/lib1/1920/1080",
+      "imageHint": "library books"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for demo user 1",
+      "imageUrl": "https://picsum.photos/seed/user1/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for demo user 2",
+      "imageUrl": "https://picsum.photos/seed/user2/100/100",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "Avatar for admin user",
+      "imageUrl": "https://picsum.photos/seed/admin/100/100",
+      "imageHint": "professional person"
+    },
+    {
+      "id": "book-cover-1",
+      "description": "Book cover for Atomic Habits",
+      "imageUrl": "https://picsum.photos/seed/habits/400/600",
+      "imageHint": "abstract lines"
+    },
+    {
+      "id": "book-cover-2",
+      "description": "Book cover for Data Structures in C++",
+      "imageUrl": "https://picsum.photos/seed/datastruct/400/600",
+      "imageHint": "binary code"
+    },
+    {
+      "id": "book-cover-3",
+      "description": "Book cover for The Alchemist",
+      "imageUrl": "https://picsum.photos/seed/alchemist/400/600",
+      "imageHint": "desert landscape"
+    },
+    {
+      "id": "book-cover-4",
+      "description": "Book cover for Digital Electronics",
+      "imageUrl": "https://picsum.photos/seed/electronics/400/600",
+      "imageHint": "circuit board"
+    },
+    {
+      "id": "book-cover-5",
+      "description": "Book cover for Machine Learning for Beginners",
+      "imageUrl": "https://picsum.photos/seed/ml/400/600",
+      "imageHint": "robot brain"
+    },
+    {
+      "id": "book-cover-6",
+      "description": "Book cover for The Psychology of Money",
+      "imageUrl": "https://picsum.photos/seed/money/400/600",
+      "imageHint": "dollar sign"
+    },
+    {
+      "id": "book-cover-7",
+      "description": "Book cover for Clean Code",
+      "imageUrl": "https://picsum.photos/seed/code/400/600",
+      "imageHint": "clean architecture"
+    },
+    {
+      "id": "book-cover-8",
+      "description": "Book cover for The Great Gatsby",
+      "imageUrl": "https://picsum.photos/seed/gatsby/400/600",
+      "imageHint": "art deco"
+    }
+  ]
 }
