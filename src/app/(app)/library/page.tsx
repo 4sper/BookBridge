@@ -2,7 +2,6 @@
 import { BookCard } from "@/app/(app)/_components/book-card";
 import { sampleBooks, sampleUsers } from "@/lib/placeholder-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
 import type { Book } from "@/lib/types";
 import { AddBookDialog } from "./_components/add-book-dialog";
 
