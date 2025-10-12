@@ -19,15 +19,27 @@ First, open your terminal, navigate to the project directory, and install the re
 npm install
 ```
 
-### 2. Run the Application
+### 2. Run the Development Servers
 
-With the dependencies installed, you can now run both the AI server and the Next.js application together with a single command:
+To run the application, you'll need to open two separate terminal windows.
+
+**Terminal 1: Start the AI Backend**
+
+In your first terminal, run the following command to start the Genkit AI server, which powers the app's smart features:
 
 ```bash
-npm run start:all
+npm run genkit:dev
 ```
 
-This will start both the Genkit AI server and the Next.js development server. The application should now be running and accessible at [http://localhost:9002](http://localhost:9002).
+**Terminal 2: Start the Next.js App**
+
+In your second terminal, run this command to start the main Next.js application:
+
+```bash
+npm run dev
+```
+
+The application should now be running and accessible at [http://localhost:9002](http://localhost:9002).
 
 ## Key Features
 
