@@ -52,7 +52,7 @@ export function MainSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref legacyBehavior>
+              <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
@@ -69,7 +69,7 @@ export function MainSidebar() {
             <SidebarMenu>
             {adminItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
-                <Link href={item.href} passHref legacyBehavior>
+                <Link href={item.href}>
                     <SidebarMenuButton
                     isActive={pathname.startsWith(item.href)}
                     tooltip={item.label}
@@ -86,7 +86,7 @@ export function MainSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/settings" passHref legacyBehavior>
+            <Link href="/settings">
               <SidebarMenuButton
                 isActive={pathname === "/settings"}
                 tooltip="Settings"
@@ -97,7 +97,7 @@ export function MainSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/profile" passHref legacyBehavior>
+            <Link href="/profile">
               <SidebarMenuButton
                 isActive={pathname === "/profile"}
                 size="lg"
