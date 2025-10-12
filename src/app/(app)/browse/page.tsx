@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BookCard } from "@/app/(app)/_components/book-card";
+import { BookCard } from "../_components/book-card";
 import { sampleBooks } from "@/lib/placeholder-data";
 import { Search } from "lucide-react";
 import type { Book } from "@/lib/types";
