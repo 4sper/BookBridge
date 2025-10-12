@@ -32,7 +32,7 @@ export function MainSidebar() {
   const user = sampleUsers[0]; // Mock user
 
   const menuItems = [
-    { href: "/browse", label: "Browse", icon: Home },
+    { href: "/browse", label: "Home", icon: Home },
     { href: "/library", label: "My Library", icon: Library },
     { href: "/activity", label: "Activity", icon: Repeat },
     { href: "/clubs", label: "Book Clubs", icon: MessageSquare },
