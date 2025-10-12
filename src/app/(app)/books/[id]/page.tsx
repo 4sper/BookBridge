@@ -57,7 +57,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
               <DetailItem icon={<Library className="h-4 w-4" />} label="Genre" value={book.genre} />
               <DetailItem icon={<Tag className="h-4 w-4" />} label="ISBN" value={book.isbn} />
               <DetailItem icon={<Box className="h-4 w-4" />} label="Condition" value={book.condition} />
-              <DetailItem icon={<BookUp className="h-4 w-4" />} label="Price" value={`$${book.price.toFixed(2)}`} />
+              <DetailItem icon={<BookUp className="h-4 w-4" />} label="Price" value={`₹${book.price.toFixed(2)}`} />
             </CardContent>
           </Card>
 

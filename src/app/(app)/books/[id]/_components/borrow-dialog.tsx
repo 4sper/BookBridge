@@ -116,7 +116,7 @@ export function BorrowDialog({ book }: { book: Book }) {
                     <Sparkles className="h-4 w-4 !text-primary/80" />
                     <AlertTitle className="text-primary font-bold">AI-Powered Security Deposit</AlertTitle>
                     <AlertDescription className="text-foreground/80 space-y-2">
-                        <p className="text-3xl font-bold text-center py-2">${depositResult.securityDeposit.toFixed(2)}</p>
+                        <p className="text-3xl font-bold text-center py-2">₹{depositResult.securityDeposit.toFixed(2)}</p>
                         <div className="text-xs text-muted-foreground flex gap-2 border-t pt-2">
                             <Info className="h-4 w-4 shrink-0 mt-0.5" />
                             <span><span className="font-semibold">Reasoning:</span> {depositResult.reasoning}</span>
