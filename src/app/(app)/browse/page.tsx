@@ -1,3 +1,6 @@
+"use client";
+
+import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BookCard } from "../(app)/_components/book-card";
@@ -6,7 +9,24 @@ import { Search } from "lucide-react";
 import type { Book } from "@/lib/types";
 
 export default function BrowsePage() {
-  const allBooks = sampleBooks;
+  const [allBooks, setAllBooks] = React.useState<Book[]>(sampleBooks);
+  const [searchTerm, setSearchTerm] = React.useState("");
+
+  const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const term = event.target.value.toLowerCase();
+    setSearchTerm(term);
+    if (term === "") {
+        setAllBooks(sampleBooks);
+    } else {
+        const filteredBooks = sampleBooks.filter(
+            (book) =>
+                book.title.toLowerCase().includes(term) ||
+                book.author.toLowerCase().includes(term)
+        );
+        setAllBooks(filteredBooks);
+    }
+  };
+
   const forLend = allBooks.filter((book) => book.availability === "Lend");
   const forSale = allBooks.filter((book) => book.availability === "Sell");
   const eBooks = allBooks.filter((book) => book.format === "eBook");
@@ -30,7 +50,12 @@ export default function BrowsePage() {
           </TabsList>
           <div className="relative w-full sm:w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search title or author..." className="pl-10" />
+            <Input 
+                placeholder="Search title or author..." 
+                className="pl-10" 
+                value={searchTerm}
+                onChange={handleSearch}
+            />
           </div>
         </div>
         <TabsContent value="all">

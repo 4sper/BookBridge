@@ -3,8 +3,8 @@ import { BookCard } from "@/app/(app)/_components/book-card";
 import { sampleBooks, sampleUsers } from "@/lib/placeholder-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { PlusCircle } from "lucide-react";
 import type { Book } from "@/lib/types";
+import { AddBookDialog } from "./_components/add-book-dialog";
 
 export default function LibraryPage() {
   const currentUser = sampleUsers[0];
@@ -22,10 +22,7 @@ export default function LibraryPage() {
             Manage your books, track your loans, and see what you're borrowing.
           </p>
         </div>
-        <Button>
-            <PlusCircle className="mr-2 h-4 w-4"/>
-            Add a New Book
-        </Button>
+        <AddBookDialog />
       </div>
 
       <Tabs defaultValue="my-books" className="space-y-6">
@@ -53,7 +50,7 @@ function BookGrid({ books, emptyMessage }: { books: Book[], emptyMessage: string
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-20 text-center">
         <p className="text-muted-foreground">{emptyMessage}</p>
-        {emptyMessage.includes("added any books") && <Button className="mt-4">Add a New Book</Button>}
+        {emptyMessage.includes("added any books") && <div className="mt-4"><AddBookDialog /></div>}
       </div>
     );
   }
