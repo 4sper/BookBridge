@@ -19,25 +19,15 @@ First, open your terminal, navigate to the project directory, and install the re
 npm install
 ```
 
-### 2. Run the Genkit AI Server
+### 2. Run the Application
 
-This application uses Genkit to power its AI features, like calculating the security deposit. You need to run the Genkit development server in a separate terminal window.
-
-```bash
-npm run genkit:dev
-```
-
-This will start the AI services that the main application relies on.
-
-### 3. Run the Next.js Application
-
-With the Genkit server running, open another terminal window and start the Next.js development server:
+With the dependencies installed, you can now run both the AI server and the Next.js application together with a single command:
 
 ```bash
-npm run dev
+npm run start:all
 ```
 
-The application should now be running and accessible at [http://localhost:9002](http://localhost:9002).
+This will start both the Genkit AI server and the Next.js development server. The application should now be running and accessible at [http://localhost:9002](http://localhost:9002).
 
 ## Key Features
 
