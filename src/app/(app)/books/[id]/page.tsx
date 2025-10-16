@@ -66,7 +66,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
             <Card className="bg-secondary/50">
               <CardHeader className="flex flex-row items-center gap-4">
                 <Avatar className="h-12 w-12">
-                  <AvatarImage src={owner.avatarUrl} alt={owner.name} data-ai-hint={owner.avatarHint} />
+                  <AvatarImage src={owner.imageUrl} alt={owner.name} data-ai-hint={owner.imageHint} />
                   <AvatarFallback>{owner.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>

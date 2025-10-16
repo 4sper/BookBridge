@@ -20,7 +20,7 @@ export default function CommunityPage() {
           <Card key={user.id} className="text-center">
             <CardContent className="p-6">
               <Avatar className="h-24 w-24 mx-auto mb-4">
-                <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint={user.avatarHint} />
+                <AvatarImage src={user.imageUrl} alt={user.name} data-ai-hint={user.imageHint} />
                 <AvatarFallback className="text-3xl">{user.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <h3 className="text-xl font-bold">{user.name}</h3>

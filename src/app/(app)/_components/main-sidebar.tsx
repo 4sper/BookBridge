@@ -106,7 +106,7 @@ export function MainSidebar() {
                 tooltip={user.name}
               >
                 <Avatar className="size-8">
-                  <AvatarImage src={user.avatarUrl} alt={user.name} />
+                  <AvatarImage src={user.imageUrl} alt={user.name} />
                   <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col items-start text-left">

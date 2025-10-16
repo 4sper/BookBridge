@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { UserNav } from "./user-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Search } from "lucide-react";
+import React from "react";
 
 export function AppHeader() {
   return (

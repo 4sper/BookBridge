@@ -18,7 +18,7 @@ export default function ProfilePage() {
             <Card>
                 <CardHeader className="text-center">
                     <Avatar className="h-32 w-32 mx-auto mb-4 border-4 border-primary/20">
-                        <AvatarImage src={user.avatarUrl} alt={user.name} data-ai-hint={user.avatarHint} className="h-full w-full object-cover" />
+                        <AvatarImage src={user.imageUrl} alt={user.name} data-ai-hint={user.imageHint} className="h-full w-full object-cover" />
                         <AvatarFallback className="text-5xl">{user.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                      <CardTitle className="text-3xl font-headline">{user.name}</CardTitle>

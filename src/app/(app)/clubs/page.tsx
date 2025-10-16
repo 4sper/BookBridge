@@ -62,7 +62,7 @@ export default function BookClubsPage() {
                     <div className="flex -space-x-2 overflow-hidden">
                         {club.members.map(member => (
                             <Avatar key={member.id} className="h-8 w-8 border-2 border-background">
-                                <AvatarImage src={member.avatarUrl} alt={member.name} />
+                                <AvatarImage src={member.imageUrl} alt={member.name} />
                                 <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
                             </Avatar>
                         ))}
