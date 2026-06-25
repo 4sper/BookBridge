@@ -1,6 +1,5 @@
 
 "use client";
-
 import Link from "next/link";
 import {
   SidebarContent,
@@ -25,11 +24,11 @@ import {
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { sampleUsers } from "@/lib/placeholder-data";
+import { auth } from "@/lib/firebase";
 
 export function MainSidebar() {
   const pathname = usePathname();
-  const user = sampleUsers[0]; // Mock user
+  const firebaseUser = auth.currentUser;
 
   const menuItems = [
     { href: "/browse", label: "Home", icon: Home },
@@ -51,20 +50,20 @@ export function MainSidebar() {
       </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
-          {menuItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <Link href={item.href}>
-                <SidebarMenuButton
-                  isActive={pathname.startsWith(item.href)}
-                  tooltip={item.label}
-                >
-                  <item.icon />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
+  {menuItems.map((item) => (
+    <SidebarMenuItem key={item.href}>
+      <Link href={item.href}>
+        <SidebarMenuButton
+          isActive={pathname.startsWith(item.href)}
+          tooltip={item.label}
+        >
+          <item.icon />
+          <span>{item.label}</span>
+        </SidebarMenuButton>
+      </Link>
+    </SidebarMenuItem>
+  ))}
+</SidebarMenu>
         <SidebarGroup>
             <SidebarGroupLabel>Admin</SidebarGroupLabel>
             <SidebarMenu>
@@ -103,14 +102,27 @@ export function MainSidebar() {
                 isActive={pathname === "/profile"}
                 size="lg"
                 className="h-auto"
-                tooltip={user.name}
+                tooltip={
+  firebaseUser?.displayName ||
+  firebaseUser?.email?.split("@")[0] ||
+  "User"
+}
               >
                 <Avatar className="size-8">
-                  <AvatarImage src={user.imageUrl} alt={user.name} />
-                  <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                  <AvatarFallback>
+  {(
+    firebaseUser?.displayName?.charAt(0) ||
+    firebaseUser?.email?.charAt(0) ||
+    "U"
+  ).toUpperCase()}
+</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col items-start text-left">
-                  <span className="font-semibold">{user.name}</span>
+                  <span className="font-semibold">
+  {firebaseUser?.displayName ||
+    firebaseUser?.email?.split("@")[0] ||
+    "User"}
+</span>
                   <span className="text-xs text-muted-foreground">
                     View Profile
                   </span>

@@ -1,5 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,13 +13,28 @@ import Link from "next/link";
 
 export function LoginForm() {
     const router = useRouter();
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const [error, setError] = useState("");
+    const handleSubmit = async (
+  event: React.FormEvent<HTMLFormElement>
+) => {
+  event.preventDefault();
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        // Here you would typically handle authentication
-        // For now, we'll just redirect to the browse page
-        router.push("/browse");
-    };
+  try {
+    setError("");
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    router.push("/browse");
+  } catch (err: any) {
+    setError(err.message);
+  }
+};
 
     return (
         <form onSubmit={handleSubmit} className="grid gap-4">
@@ -25,6 +44,8 @@ export function LoginForm() {
                 id="email"
                 type="email"
                 placeholder="m@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
                 />
             </div>
@@ -38,8 +59,17 @@ export function LoginForm() {
                     Forgot your password?
                 </Link>
                 </div>
-                <Input id="password" type="password" required />
+                <Input id="password" 
+                type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required />
             </div>
+            {error && (
+            <p className="text-sm text-red-500">
+            {error}
+            </p>
+            )}
             <Button type="submit" className="w-full">
                 Login
             </Button>
