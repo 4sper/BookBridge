@@ -1,6 +1,6 @@
 "use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback} from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,29 +11,43 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { sampleUsers } from "@/lib/placeholder-data";
-import Link from 'next/link';
+import Link from "next/link";
+import { auth } from "@/lib/firebase";
+import { signOut } from "firebase/auth";
+import { useRouter } from "next/navigation"
 
 export function UserNav() {
-  const user = sampleUsers[0]; // Mocking the logged in user
+  const user = auth.currentUser; // Mocking the logged in user
+  const router=useRouter();
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.push("/");
+  };
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
-            <AvatarImage src={user.imageUrl} alt={user.name} data-ai-hint={user.imageHint}/>
-            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            <AvatarFallback>{(
+                user?.displayName?.charAt(0) ||
+                user?.email?.charAt(0) ||
+                "U"
+              ).toUpperCase()}
+              </AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user.name}</p>
-            <p className="text-xs leading-none text-muted-foreground">
-              {user.email}
+            <p className="text-sm font-medium leading-none">
+              {user?.displayName || "User"}
             </p>
+            <p className="text-xs leading-none text-muted-foreground">
+              {user?.email || ""}
+              </p>
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -41,16 +55,19 @@ export function UserNav() {
           <DropdownMenuItem asChild>
             <Link href="/profile">Profile</Link>
           </DropdownMenuItem>
+
           <DropdownMenuItem asChild>
              <Link href="/library">My Library</Link>
           </DropdownMenuItem>
+
           <DropdownMenuItem asChild>
             <Link href="/settings">Settings</Link>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-           <Link href="/">Log out</Link>
+
+        <DropdownMenuItem onClick={handleLogout}>
+           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
